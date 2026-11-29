@@ -1,6 +1,6 @@
-"""Entry script of the frozen TorchCor Lighting app (PyInstaller).
+"""Entry script of the frozen TorchCor Lightning app (PyInstaller).
 
-Starts ``torchcor_studio.app.main()`` like the ``torchcor-lighting`` console script,
+Starts ``torchcor_studio.app.main()`` like the ``torchcor-lightning`` console script,
 with three additions that only matter in a frozen build:
 
 * **Child-process hygiene.** PyInstaller may put the bundle's private library folder
@@ -436,7 +436,7 @@ def _smoke_test() -> int:  # noqa: C901 - a flat list of independent checks
 
     from torchcor_studio import __version__
 
-    lines = [f"TorchCor Lighting {__version__} self-test ({'frozen' if FROZEN else 'source'}, "
+    lines = [f"TorchCor Lightning {__version__} self-test ({'frozen' if FROZEN else 'source'}, "
              f"{sys.platform} {platform.machine()}, Python {platform.python_version()})"]
     for name, ok, detail, seconds in results:
         first, *rest = detail.splitlines() or [""]

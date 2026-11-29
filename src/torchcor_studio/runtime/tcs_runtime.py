@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TorchCor Lighting runtime — the small agent that runs on every compute machine.
+"""TorchCor Lightning runtime — the small agent that runs on every compute machine.
 
 This file is copied verbatim to the machines the studio drives (this computer or an
 SSH host) and into every run folder. It depends on the Python standard library only,
@@ -777,7 +777,7 @@ def cmd_gpus(_args) -> None:
 def cmd_remove(args) -> None:
     run_dir = os.path.abspath(os.path.expanduser(args[0]))
     if not os.path.isfile(os.path.join(run_dir, MANIFEST)):
-        raise SystemExit(f"refusing to delete {run_dir}: it is not a TorchCor Lighting run")
+        raise SystemExit(f"refusing to delete {run_dir}: it is not a TorchCor Lightning run")
     status = _read_json(os.path.join(run_dir, STATUS), {}) or {}
     if status.get("state") in ("queued", "running") and pid_alive(status.get("pid")):
         raise SystemExit("the run is still active; stop it first")
@@ -855,7 +855,7 @@ DATA_VERSION_FILE = ".version"  # in it, once unzipped: {"version": "data-v1.0",
 def _http(url, accept="application/json"):
     import urllib.request
 
-    request = urllib.request.Request(url, headers={"Accept": accept, "User-Agent": "torchcor-lighting"})
+    request = urllib.request.Request(url, headers={"Accept": accept, "User-Agent": "torchcor-lightning"})
     return urllib.request.urlopen(request, timeout=60)  # noqa: S310 - https URLs from GitHub
 
 

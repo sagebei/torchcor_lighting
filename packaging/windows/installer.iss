@@ -1,4 +1,4 @@
-; Inno Setup script for TorchCor-Lighting-windows-<arch>-setup.exe.
+; Inno Setup script for TorchCor-Lightning-windows-<arch>-setup.exe.
 ;
 ; Compiled by `python packaging/build.py --archive` on Windows, which passes the values
 ; below with /D (from packaging/appinfo.py and the PyInstaller bundle in dist/).
@@ -47,6 +47,11 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [InstallDelete]
 ; An upgrade replaces the bundle as a whole: no module of the previous version is left behind.
 Type: filesandordirs; Name: "{app}\_internal"
+; An upgrade from before the rename (TorchCor Lighting) keeps its folder, but not the old
+; program file and shortcuts.
+Type: files; Name: "{app}\{#FormerName}.exe"
+Type: files; Name: "{autoprograms}\{#FormerName}.lnk"
+Type: files; Name: "{autodesktop}\{#FormerName}.lnk"
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs

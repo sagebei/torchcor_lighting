@@ -311,7 +311,7 @@ class NewRunPage(QWidget):
         device = self.compute.devices.selected_device()
         from torchcor_studio.core.simulations import ScriptContext
 
-        out = self.folders.output_dir() or "~/TorchCorLighting/runs"
+        out = self.folders.output_dir() or "~/TorchCorLightning/runs"
         ctx = ScriptContext(device=device.device_string if device else "cuda:0",
                             input_dir=self.folders.input_dir(), run_dir=f"{out.rstrip('/')}/<run-id>",
                             run_name=self.name() or "Preview",

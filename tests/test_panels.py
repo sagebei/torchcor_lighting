@@ -42,7 +42,7 @@ def test_the_run_list_width_is_remembered(themed, qtbot) -> None:
     assert win.sidebar.minimumWidth() < win.sidebar.maximumWidth()  # no longer a fixed width
     from torchcor_studio.ui.widgets.titlebar import UNIFIED
 
-    assert win.windowTitle() == ("" if UNIFIED else "TorchCor Lighting")  # macOS: tabs fill the title bar
+    assert win.windowTitle() == ("" if UNIFIED else "TorchCor Lightning")  # macOS: tabs fill the title bar
     win.split.moveSplitter(330, 1)
     assert ctx.settings.sidebar_width == 330
     win.close()  # saves the settings

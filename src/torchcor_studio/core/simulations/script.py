@@ -87,7 +87,7 @@ def input_use(_params: ScriptParams) -> tuple[InputUse, str]:
 
 def build_script(params: ScriptParams, ctx: ScriptContext) -> str:
     prelude = (
-        f"# ── TorchCor Lighting · custom script · {ctx.run_name or ctx.run_id}\n"
+        f"# ── TorchCor Lightning · custom script · {ctx.run_name or ctx.run_id}\n"
         "# Re-run with: python run.py\n"
         "from pathlib import Path as _Path\n\n"
         f"DEVICE = {ctx.device!r}\n"

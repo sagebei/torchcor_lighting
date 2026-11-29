@@ -1,6 +1,6 @@
-# TorchCor Lighting — architecture
+# TorchCor Lightning — architecture
 
-TorchCor Lighting is a thin, fast client around TorchCor. It never imports TorchCor or
+TorchCor Lightning is a thin, fast client around TorchCor. It never imports TorchCor or
 PyTorch itself: every simulation is a plain Python script that runs in a Python
 environment on a *compute machine* (this computer or an SSH host), supervised by a tiny
 stdlib-only agent. The desktop app writes the script, starts it, and reads back status,

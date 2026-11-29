@@ -19,12 +19,18 @@ PKG = SRC / "torchcor_studio"
 RESOURCES = PKG / "resources"
 RUNTIME = PKG / "runtime"
 
-APP_NAME = "TorchCor Lighting"
+APP_NAME = "TorchCor Lightning"
+#: Never shown, and unchanged by the rename to Lightning: macOS ties an app's permissions
+#: (local network, folders) to it, so a new id would ask for them all again.
 BUNDLE_ID = "org.torchcor.lighting"
 #: Linux convention: a lower-case, space-free executable, matching the pip console
-#: script and ``torchcor-lighting.desktop`` (also the Wayland app id set by the app).
-LINUX_NAME = "torchcor-lighting"
-PUBLISHER = "TorchCor Lighting contributors"
+#: script and ``torchcor-lightning.desktop`` (also the Wayland app id set by the app).
+LINUX_NAME = "torchcor-lightning"
+PUBLISHER = "TorchCor Lightning contributors"
+#: The names up to 1.0.1, which an upgrade replaces: the Windows installer deletes the old
+#: program file and shortcuts, and the .deb replaces the old package.
+FORMER_APP_NAME = "TorchCor Lighting"
+FORMER_LINUX_NAME = "torchcor-lighting"
 COPYRIGHT = f"Copyright © 2026 {PUBLISHER}. MIT License."
 #: The Debian package's one-line synopsis (its long description is pyproject's).
 SYNOPSIS = "desktop app for TorchCor cardiac simulations"
@@ -147,11 +153,11 @@ def os_tag() -> str:
 
 
 def artifact_stem() -> str:
-    """``TorchCor-Lighting-macos-arm64`` (extension added by the archiver). No version: the
+    """``TorchCor-Lightning-macos-arm64`` (extension added by the archiver). No version: the
     same name in every release keeps ``/releases/latest/download/<name>`` a direct link to
     the newest file, which the website's buttons use (sagebei/torchcor_website; the release
     itself is versioned)."""
-    return f"TorchCor-Lighting-{os_tag()}-{arch()}"
+    return f"TorchCor-Lightning-{os_tag()}-{arch()}"
 
 
 def bundle_layout(dist: Path) -> dict[str, Path]:

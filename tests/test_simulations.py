@@ -136,7 +136,7 @@ def test_every_preset_builds_a_script_that_compiles(spec, name, factory):
                          ids=[f"{s.kind}-{n}" for s, n, _ in CASES if s.kind in OURS])
 def test_scripts_follow_the_studio_conventions(spec, name, factory):
     source = spec.build_script(factory(), _ctx(device="cuda:3"))
-    assert source.startswith('"""Test run — TorchCor Lighting run')
+    assert source.startswith('"""Test run — TorchCor Lightning run')
     assert "Re-run with:  python run.py" in source
     assert "import tcs_studio as studio" in source
     assert 'DEVICE = torch.device("cuda:3")' in source

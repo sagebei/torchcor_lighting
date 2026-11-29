@@ -1,14 +1,14 @@
 [Desktop Entry]
 Type=Application
 Version=1.4
-Name=TorchCor Lighting
+Name=TorchCor Lightning
 GenericName=Cardiac Simulation Studio
 Comment=Set up, run and explore GPU cardiac simulations with TorchCor
-Exec=torchcor-lighting
-TryExec=torchcor-lighting
-Icon=torchcor-lighting
+Exec=torchcor-lightning
+TryExec=torchcor-lightning
+Icon=torchcor-lightning
 Terminal=false
 Categories=Science;MedicalSoftware;Biology;Qt;
 Keywords=cardiac;heart;electrophysiology;ECG;mechanics;simulation;GPU;TorchCor;
 StartupNotify=true
-StartupWMClass=torchcor-lighting
+StartupWMClass=torchcor-lightning

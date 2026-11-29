@@ -1,4 +1,4 @@
-"""Qt-free loader for TorchCor Lighting visualisation bundles (``viz/``).
+"""Qt-free loader for TorchCor Lightning visualisation bundles (``viz/``).
 
 The bundle format is specified in :mod:`torchcor_studio.runtime.tcs_studio`.
 :func:`load_bundle` reads and validates ``index.json`` only; every dataset is loaded
@@ -724,7 +724,7 @@ def load_bundle(viz_dir: Path | str) -> ResultBundle:
     if not isinstance(fmt, int) or fmt < 1:
         raise BundleError(f"index.json declares an invalid format ({fmt!r}).")
     if fmt > VIZ_FORMAT:
-        raise BundleError(f"These results use bundle format {fmt}; this version of TorchCor Lighting "
+        raise BundleError(f"These results use bundle format {fmt}; this version of TorchCor Lightning "
                           f"reads format {VIZ_FORMAT}. Please update the app.")
     kind = index.get("kind")
     if kind not in KINDS:

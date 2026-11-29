@@ -3,13 +3,13 @@ requires = ["hatchling>=1.24"]
 build-backend = "hatchling.build"
 
 [project]
-name = "torchcor-lighting"
+name = "torchcor-lightning"
 dynamic = ["version"]
 description = "A desktop app for TorchCor: set up, run and explore GPU cardiac simulations without writing code."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
-authors = [{ name = "TorchCor Lighting contributors" }]
+authors = [{ name = "TorchCor Lightning contributors" }]
 keywords = ["cardiac", "simulation", "electrophysiology", "ecg", "mechanics", "gpu", "torchcor"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
@@ -46,10 +46,10 @@ nvidia = ["nvidia-ml-py>=12"]
 dev = ["pytest>=8", "pytest-qt>=4.4", "ruff>=0.6", "pyinstaller>=6.6"]
 
 [project.scripts]
-torchcor-lighting = "torchcor_studio.app:main"
+torchcor-lightning = "torchcor_studio.app:main"
 
 [project.gui-scripts]
-torchcor-lighting-gui = "torchcor_studio.app:main"
+torchcor-lightning-gui = "torchcor_studio.app:main"
 
 [tool.hatch.version]
 path = "src/torchcor_studio/__init__.py"

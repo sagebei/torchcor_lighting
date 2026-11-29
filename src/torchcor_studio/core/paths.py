@@ -33,8 +33,13 @@ def cache_dir() -> Path:
 
 
 def default_local_output_dir() -> Path:
-    """Where local runs go unless the user picks another folder."""
-    return Path.home() / "TorchCorLighting" / "runs"
+    """Where local runs go unless the user picks another folder: ``~/TorchCorLightning/runs``,
+    or ``~/TorchCorLighting/runs`` where a version from before the rename already made it."""
+    home = Path.home()
+    former = home / "TorchCorLighting" / "runs"
+    if former.is_dir() and not (home / "TorchCorLightning").exists():
+        return former
+    return home / "TorchCorLightning" / "runs"
 
 
 def run_cache_dir(machine_id: str, run_id: str) -> Path:

@@ -222,7 +222,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# TorchCor Lighting
+# TorchCor Lightning
 # Local checkout of the TorchCor library (a separate repository, for reference only).
 /torchcor/
 # The PyInstaller spec is source, not a generated file (see "*.spec" above).

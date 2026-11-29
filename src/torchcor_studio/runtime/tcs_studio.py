@@ -1,4 +1,4 @@
-"""TorchCor Lighting helpers for generated ``run.py`` scripts.
+"""TorchCor Lightning helpers for generated ``run.py`` scripts.
 
 Copied next to every generated script, so a run folder is self-contained: ``python run.py``
 reproduces the run anywhere TorchCor is installed. Importing it needs the standard library

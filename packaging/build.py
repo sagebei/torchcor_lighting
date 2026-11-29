@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the TorchCor Lighting desktop app (PyInstaller, one folder) and check it.
+"""Build the TorchCor Lightning desktop app (PyInstaller, one folder) and check it.
 
     python packaging/build.py                # icons if missing -> PyInstaller -> checks
     python packaging/build.py --clean        # from scratch (PyInstaller cache, build/, old bundle)
@@ -12,12 +12,12 @@ torchcor are refused, everything else that the app imports is bundled.
 Release files (``dist/``, each with a ``.sha256`` file), named without the version so
 that every release has the same names (``appinfo.artifact_stem``):
 
-* macOS    ``TorchCor-Lighting-macos-<arch>.dmg``  (zip when hdiutil fails)
-* Windows  ``TorchCor-Lighting-windows-<arch>-setup.exe`` (Inno Setup 6: for the
+* macOS    ``TorchCor-Lightning-macos-<arch>.dmg``  (zip when hdiutil fails)
+* Windows  ``TorchCor-Lightning-windows-<arch>-setup.exe`` (Inno Setup 6: for the
   current user without administrator rights, or for all users), and the same app as a
   portable ``.zip``
-* Linux    ``TorchCor-Lighting-linux-<arch>.deb`` (Debian / Ubuntu: installs to
-  /opt/torchcor-lighting with a menu entry and ``torchcor-lighting`` on the PATH), and
+* Linux    ``TorchCor-Lightning-linux-<arch>.deb`` (Debian / Ubuntu: installs to
+  /opt/torchcor-lightning with a menu entry and ``torchcor-lightning`` on the PATH), and
   a portable ``.tar.gz`` (with the .desktop file, the icon and ``install.sh``, which adds a
   menu entry for the current user)
 
@@ -393,8 +393,8 @@ def archive_linux(paths: dict[str, Path]) -> Path:
     archive = DIST / f"{stem}.tar.gz"
     archive.unlink(missing_ok=True)
     extras = {
-        "torchcor-lighting.desktop": appinfo.RESOURCES / "torchcor-lighting.desktop",
-        "torchcor-lighting.png": appinfo.RESOURCES / "app_icon.png",
+        f"{appinfo.LINUX_NAME}.desktop": appinfo.RESOURCES / f"{appinfo.LINUX_NAME}.desktop",
+        f"{appinfo.LINUX_NAME}.png": appinfo.RESOURCES / "app_icon.png",
         "install.sh": LINUX_DIR / "install.sh",
         "LICENSE": appinfo.ROOT / "LICENSE",
     }
@@ -434,6 +434,7 @@ def installer_windows(paths: dict[str, Path]) -> Path:
     setup.unlink(missing_ok=True)
     defines = {
         "AppName": appinfo.APP_NAME,
+        "FormerName": appinfo.FORMER_APP_NAME,
         "AppVersion": appinfo.version(),
         "FileVersion": ".".join(map(str, appinfo.version_tuple())),
         "Publisher": appinfo.PUBLISHER,
@@ -597,6 +598,9 @@ def installer_linux(paths: dict[str, Path]) -> Path:
         "Maintainer": appinfo.PUBLISHER,
         "Installed-Size": str((tree_size(root) + 1023) // 1024),  # KiB
         "Depends": ", ".join(depends),
+        # the package's name before the rename: installing this one removes it
+        "Conflicts": appinfo.FORMER_LINUX_NAME,
+        "Replaces": appinfo.FORMER_LINUX_NAME,
         "Section": "science",
         "Priority": "optional",
         "Description": f"{appinfo.SYNOPSIS}\n {appinfo.description()}",
@@ -668,7 +672,7 @@ def make_artifacts(paths: dict[str, Path], run: bool, render: bool, test_install
 
 # ----------------------------------------------------------------------------- main
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build and check the TorchCor Lighting desktop app.")
+    parser = argparse.ArgumentParser(description="Build and check the TorchCor Lightning desktop app.")
     parser.add_argument("--clean", action="store_true", help="remove previous build output and PyInstaller's cache first")
     parser.add_argument("--archive", action="store_true",
                         help="create the release files (dmg / setup.exe and zip / deb and tar.gz)")
@@ -683,10 +687,10 @@ def main(argv: list[str] | None = None) -> int:
 
     sys.stdout.reconfigure(line_buffering=True)  # keep our output in order with the subprocesses'
     if sys.version_info < (3, 11):  # noqa: UP036 - build.py may be started with any python
-        print("error: TorchCor Lighting needs Python 3.11 or newer", file=sys.stderr)
+        print("error: TorchCor Lightning needs Python 3.11 or newer", file=sys.stderr)
         return 2
     paths = layout()
-    print(f"TorchCor Lighting {appinfo.version()} -- {appinfo.os_tag()} {appinfo.arch()}, Python {sys.version.split()[0]}")
+    print(f"TorchCor Lightning {appinfo.version()} -- {appinfo.os_tag()} {appinfo.arch()}, Python {sys.version.split()[0]}")
     try:
         if not args.skip_build:
             if args.clean:

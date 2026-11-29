@@ -234,7 +234,7 @@ def write_ep_bundle(folder: Path, *, level: int = 3, dt: float = 10.0, duration:
     bundle.stat("Activated", 100.0, "%")
     bundle.stat("Surface points", stats["points"])
     bundle.stat("Solve time", 41.7, "s", "cuda:0 · NVIDIA A100")
-    bundle.note("Synthetic data generated for TorchCor Lighting tests.")
+    bundle.note("Synthetic data generated for TorchCor Lightning tests.")
     return _write(bundle)
 
 

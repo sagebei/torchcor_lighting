@@ -1,4 +1,4 @@
-# Build the TorchCor Lighting desktop app on every platform, test it, and publish the
+# Build the TorchCor Lightning desktop app on every platform, test it, and publish the
 # installers. Runs on version tags (v1.2.3 -> GitHub Release) and on demand.
 #
 # Each job: install the app with its dependencies (never torch / torchcor -- simulations
@@ -91,7 +91,7 @@ jobs:
             choco install innosetup -y --no-progress
           fi
 
-      - name: Install TorchCor Lighting (with dev tools and NVML telemetry)
+      - name: Install TorchCor Lightning (with dev tools and NVML telemetry)
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,nvidia]"
@@ -119,14 +119,14 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: TorchCor-Lighting-${{ runner.os }}-${{ runner.arch }}
+          name: TorchCor-Lightning-${{ runner.os }}-${{ runner.arch }}
           path: |
-            dist/TorchCor-Lighting-*.dmg
-            dist/TorchCor-Lighting-*.exe
-            dist/TorchCor-Lighting-*.zip
-            dist/TorchCor-Lighting-*.deb
-            dist/TorchCor-Lighting-*.tar.gz
-            dist/TorchCor-Lighting-*.sha256
+            dist/TorchCor-Lightning-*.dmg
+            dist/TorchCor-Lightning-*.exe
+            dist/TorchCor-Lightning-*.zip
+            dist/TorchCor-Lightning-*.deb
+            dist/TorchCor-Lightning-*.tar.gz
+            dist/TorchCor-Lightning-*.sha256
           if-no-files-found: error
 
   release:
@@ -140,7 +140,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: dist
-          pattern: TorchCor-Lighting-*
+          pattern: TorchCor-Lightning-*
           merge-multiple: true
 
       - name: List the release files

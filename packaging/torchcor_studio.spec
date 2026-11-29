@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""PyInstaller spec for TorchCor Lighting: one folder, windowed.
+"""PyInstaller spec for TorchCor Lightning: one folder, windowed.
 
 Use ``python packaging/build.py`` (icons, smoke test and release archive included),
 or run PyInstaller directly from the repository root:
@@ -8,9 +8,9 @@ or run PyInstaller directly from the repository root:
 
 Output in ``dist/``:
 
-* macOS    ``TorchCor Lighting.app`` (bundle id ``org.torchcor.studio``)
-* Windows  ``TorchCor Lighting/TorchCor Lighting.exe``
-* Linux    ``torchcor-lighting/torchcor-lighting``
+* macOS    ``TorchCor Lightning.app`` (bundle id ``appinfo.BUNDLE_ID``)
+* Windows  ``TorchCor Lightning/TorchCor Lightning.exe``
+* Linux    ``torchcor-lightning/torchcor-lightning``
 
 Notes
 -----
@@ -147,7 +147,7 @@ if appinfo.IS_WIN:
                 StringStruct("CompanyName", "TorchCor"),
                 StringStruct("FileDescription", appinfo.APP_NAME),
                 StringStruct("FileVersion", VERSION),
-                StringStruct("InternalName", "torchcor-lighting"),
+                StringStruct("InternalName", appinfo.LINUX_NAME),
                 StringStruct("LegalCopyright", appinfo.COPYRIGHT),
                 StringStruct("OriginalFilename", f"{EXE_NAME}.exe"),
                 StringStruct("ProductName", appinfo.APP_NAME),
@@ -214,6 +214,6 @@ if appinfo.IS_MAC:
             "NSHumanReadableCopyright": appinfo.COPYRIGHT,
             # macOS 15+ asks before an app talks to machines on the local network (SSH).
             "NSLocalNetworkUsageDescription":
-                "TorchCor Lighting connects to your compute machines over SSH to run simulations.",
+                f"{appinfo.APP_NAME} connects to your compute machines over SSH to run simulations.",
         },
     )

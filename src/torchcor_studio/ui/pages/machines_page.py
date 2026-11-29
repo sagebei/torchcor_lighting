@@ -235,7 +235,7 @@ class MachinesPage(QWidget):
         if prof is None or prof.is_local:
             return
         answer = QMessageBox.question(self, "Remove machine?",
-                                      f"Remove “{prof.name}” from TorchCor Lighting? Runs on it are not deleted.")
+                                      f"Remove “{prof.name}” from TorchCor Lightning? Runs on it are not deleted.")
         if answer == QMessageBox.StandardButton.Yes:
             self.ctx.remove_machine(prof.id)
 

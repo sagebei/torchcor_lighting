@@ -1,4 +1,4 @@
-"""Application entry point: ``torchcor-lighting`` or ``python -m torchcor_studio``."""
+"""Application entry point: ``torchcor-lightning`` or ``python -m torchcor_studio``."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def main(argv: list[str] | None = None) -> NoReturn:
     app.setOrganizationName(ORG_NAME)
     app.setOrganizationDomain(ORG_DOMAIN)
     app.setApplicationVersion(__version__)
-    app.setDesktopFileName("torchcor-lighting")
+    app.setDesktopFileName("torchcor-lightning")
     _configure_logging()
 
     from torchcor_studio.core.settings import Store
