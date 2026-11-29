@@ -155,4 +155,7 @@ jobs:
           # The website (sagebei/torchcor_website) links to /releases/latest/download/<file>:
           # keep "latest" on the newest app release (publish demo data, data-v*, as pre-releases).
           make_latest: ${{ contains(github.ref_name, '-') && 'false' || 'true' }}
+          # Publish even when a draft with this tag exists (left by deleting the tag of a
+          # release): without it the action uploads into the draft and leaves it hidden.
+          draft: false
           fail_on_unmatched_files: true
