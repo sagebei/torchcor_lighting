@@ -234,7 +234,7 @@ def test_demo_data_downloads_into_the_folder_chosen(themed, qtbot, tmp_path, mon
     assert "v1.0" in card.message.text() and not card.folder.isVisibleTo(step)
 
     def private(argv, on_line, stop, env=None) -> int:  # noqa: ANN001
-        on_line("could not list the releases of sagebei/torchcor_lighting (HTTP 404; the repository must be public)")
+        on_line("could not list the releases of sagebei/torchcor_lightning (HTTP 404; the repository must be public)")
         return 1
 
     monkeypatch.setattr(machine, "stream", private)

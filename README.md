@@ -18,7 +18,7 @@ back as interactive views. The app itself never needs PyTorch.
 ## Install
 
 Download the file for your computer from the
-[latest release](https://github.com/sagebei/torchcor_lighting/releases/latest) (the file
+[latest release](https://github.com/sagebei/torchcor_lightning/releases/latest) (the file
 names stay the same from one version to the next):
 
 | Computer | File | Then |
@@ -38,7 +38,7 @@ Privacy & Security → Open Anyway.
 Or run it from source with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv tool install git+https://github.com/sagebei/torchcor_lighting
+uv tool install git+https://github.com/sagebei/torchcor_lightning
 torchcor-lightning
 ```
 

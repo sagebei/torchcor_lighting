@@ -847,7 +847,7 @@ def cmd_preview(args) -> None:
 
 # =============================================================================== demo data
 #: The GitHub repository whose releases tagged ``data-v<version>`` hold the demo data zip.
-DATA_REPO = "sagebei/torchcor_lighting"
+DATA_REPO = "sagebei/torchcor_lightning"
 DATA_FOLDER = "torchcor_data"  # the zip's one top-level folder
 DATA_VERSION_FILE = ".version"  # in it, once unzipped: {"version": "data-v1.0", "repo": ...}
 
