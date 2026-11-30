@@ -8,6 +8,8 @@
   Set up, run and explore GPU cardiac simulations with <a href="https://github.com/sagebei/torchcor">TorchCor</a>, without writing code.
 </p>
 
+<p align="center"><a href="https://torchcor.org"><b>torchcor.org</b></a></p>
+
 TorchCor Lightning is a desktop app for Windows, macOS and Linux. Choose what to simulate
 (electrophysiology, a 12-lead ECG, mechanics, electromechanics or your own TorchCor
 script), set its parameters or start from a demo, and run it on this computer or on a GPU
@@ -17,7 +19,7 @@ back as interactive views. The app itself never needs PyTorch.
 
 ## Install
 
-Download the file for your computer from the
+Download the file for your computer from [torchcor.org](https://torchcor.org/download) or the
 [latest release](https://github.com/sagebei/torchcor_lightning/releases/latest) (the file
 names stay the same from one version to the next):
 
